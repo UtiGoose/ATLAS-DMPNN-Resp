@@ -1,0 +1,16 @@
+dataset,split,config,seed,epochs,test_auroc
+bbbp,random,dmpnn_original,0,30,0.8684
+bbbp,random,dmpnn_original,1,30,0.8575
+bbbp,random,dmpnn_original,2,30,0.8773
+bbbp,random,dmpnn_default,0,30,0.9153
+bbbp,random,dmpnn_default,1,30,0.9184
+bbbp,random,dmpnn_default,2,30,0.9338
+bbbp,random,atlas_default,0,30,0.9102
+bbbp,random,atlas_default,1,30,0.9013
+bbbp,random,atlas_default,2,30,0.9032
+bbbp,scaffold,dmpnn_default,0,30,0.8888
+bbbp,scaffold,dmpnn_default,1,30,0.8878
+bbbp,scaffold,dmpnn_default,2,30,0.8867
+bbbp,scaffold,atlas_default,0,30,0.8969
+bbbp,scaffold,atlas_default,1,30,0.8586
+bbbp,scaffold,atlas_default,2,30,0.825

@@ -1,0 +1,50 @@
+from abc import abstractmethod
+
+from torch import Tensor, nn
+
+from chemprop.nn.utils import get_activation_function
+
+
+class FFN(nn.Module):
+
+    input_dim: int
+    output_dim: int
+
+    @abstractmethod
+    def forward(self, X: Tensor) -> Tensor:
+        pass
+
+
+class MLP(nn.Sequential, FFN):
+
+    @classmethod
+    def build(
+        cls,
+        input_dim: int,
+        output_dim: int,
+        hidden_dim: int = 300,
+        n_layers: int = 1,
+        dropout: float = 0.0,
+        activation: str = "relu",
+    ):
+        dropout = nn.Dropout(dropout)
+        act = get_activation_function(activation)
+        dims = [input_dim] + [hidden_dim] * n_layers + [output_dim]
+        blocks = [nn.Sequential(nn.Linear(dims[0], dims[1]))]
+        if len(dims) > 2:
+            blocks.extend(
+                [
+                    nn.Sequential(act, dropout, nn.Linear(d1, d2))
+                    for d1, d2 in zip(dims[1:-1], dims[2:])
+                ]
+            )
+
+        return cls(*blocks)
+
+    @property
+    def input_dim(self) -> int:
+        return self[0][-1].in_features
+
+    @property
+    def output_dim(self) -> int:
+        return self[-1][-1].out_features
